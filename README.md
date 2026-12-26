@@ -16,9 +16,8 @@ A pre-configured **Minecraft Spigot** server (MC `26.1.2`) designed to run **dir
 Everything runs through `.github/workflows/new.yaml` (`Minecraft Server with Local Playit`).
 
 1. **Fork or push this repository** (branch `noworld`) to your own GitHub account.
-2. **Check the branch name in `.github/workflows/new.yaml`:**
-   - By default, `new.yaml` checks out `ref: playit-only` and pushes to `playit-only`.
-   - Update `ref:` and `git push origin ...` in `.github/workflows/new.yaml` to `noworld` (or whichever branch you want to use).
+2. **Branch in CI (`.github/workflows/new.yaml`):**
+   - The workflow automatically checks out and pushes to the branch that triggered it (`${{ github.ref_name }}`, which defaults to your fork's main/default branch).
 3. **Add Repository Secrets** (`Settings` → `Secrets and variables` → `Actions` → `New repository secret`):
    - `PLAYIT_SECRET`: Your tunnel secret from [playit.gg](https://playit.gg/).
    - `FINE_GRAINED_PAT`: A GitHub Fine-Grained Personal Access Token with **Contents: Read and write** on this repository (used to save and force-push the world back to GitHub).
@@ -80,9 +79,8 @@ Server **Minecraft Spigot** (MC `26.1.2`) được cấu hình sẵn để chạ
 Mọi thứ chạy thông qua file `.github/workflows/new.yaml` (`Minecraft Server with Local Playit`).
 
 1. **Fork hoặc push repository này** (nhánh `noworld`) về tài khoản GitHub của bạn.
-2. **Kiểm tra tên nhánh trong `.github/workflows/new.yaml`:**
-   - Mặc định `new.yaml` đang checkout `ref: playit-only` và push lên `playit-only`.
-   - Hãy sửa `ref:` và lệnh `git push origin ...` trong `.github/workflows/new.yaml` thành `noworld` (hoặc tên nhánh bạn muốn dùng).
+2. **Nhánh chạy trong CI (`.github/workflows/new.yaml`):**
+   - Workflow tự động checkout và push về đúng nhánh đang kích hoạt (`${{ github.ref_name }}`, mặc định là nhánh chính của bản fork).
 3. **Thêm Repository Secrets** (`Settings` → `Secrets and variables` → `Actions` → `New repository secret`):
    - `PLAYIT_SECRET`: Mã secret tunnel lấy từ [playit.gg](https://playit.gg/).
    - `FINE_GRAINED_PAT`: GitHub Fine-Grained Personal Access Token có quyền **Contents: Read and write** cho repo này (dùng để lưu và force-push world lên lại GitHub).
