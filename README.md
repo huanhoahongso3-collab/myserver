@@ -30,7 +30,17 @@ Everything runs through `.github/workflows/new.yaml` (`Minecraft Server with Loc
 
 ### 2. Beginner's Guide: What to Do After Starting
 
-- **Give yourself Admin (OP):** Since GitHub Actions CI has no interactive console, you cannot type `op` commands while it is running. Instead, edit `ops.json` in the repository before starting the server (add your username and UUID).
+- **Give yourself Admin (OP):** Since GitHub Actions CI has no interactive console, you cannot type `op` commands while it is running. Instead, edit `ops.json` in the repository before starting the server (add your username and UUID), for example:
+  ```json
+  [
+    {
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "name": "DanVN31",
+      "level": 4,
+      "bypassesPlayerLimit": false
+    }
+  ]
+  ```
 - **Safe Shutdown:** Always stop the server cleanly (`stop` in console or cancel/finish the workflow cleanly) so the `Final Force Push` step saves your world.
 - **Key `server.properties` settings:**
   - `server-port=5610`
@@ -93,7 +103,17 @@ Mọi thứ chạy thông qua file `.github/workflows/new.yaml` (`Minecraft Serv
 
 ### 2. Hướng dẫn cho người mới: Cần làm gì sau khi mở Server?
 
-- **Cấp quyền Admin (OP):** Vì GitHub Actions CI không có console tương tác, bạn không thể gõ lệnh `op` khi server đang chạy. Hãy thêm tên nhân vật và UUID của bạn trực tiếp vào file `ops.json` trong repo trước khi bật server.
+- **Cấp quyền Admin (OP):** Vì GitHub Actions CI không có console tương tác, bạn không thể gõ lệnh `op` khi server đang chạy. Hãy thêm tên nhân vật và UUID của bạn trực tiếp vào file `ops.json` trong repo trước khi bật server, ví dụ:
+  ```json
+  [
+    {
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "name": "DanVN31",
+      "level": 4,
+      "bypassesPlayerLimit": false
+    }
+  ]
+  ```
 - **Tắt server an toàn:** Luôn tắt server đúng cách để bước `Final Force Push` trong CI kịp lưu lại world lên GitHub.
 - **Các cài đặt chính trong `server.properties`:**
   - `server-port=5610`
