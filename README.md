@@ -30,7 +30,7 @@ Everything runs through `.github/workflows/new.yaml` (`Minecraft Server with Loc
 
 ### 2. Beginner's Guide: What to Do After Starting
 
-- **Give yourself Admin (OP):** In the `ops.json` file or server console, add your Minecraft username (`op YourUsername`).
+- **Give yourself Admin (OP):** Since GitHub Actions CI has no interactive console, you cannot type `op` commands while it is running. Instead, edit `ops.json` in the repository before starting the server (add your username and UUID).
 - **Safe Shutdown:** Always stop the server cleanly (`stop` in console or cancel/finish the workflow cleanly) so the `Final Force Push` step saves your world.
 - **Key `server.properties` settings:**
   - `server-port=5610`
@@ -93,7 +93,7 @@ Mọi thứ chạy thông qua file `.github/workflows/new.yaml` (`Minecraft Serv
 
 ### 2. Hướng dẫn cho người mới: Cần làm gì sau khi mở Server?
 
-- **Cấp quyền Admin (OP):** Thêm tên nhân vật Minecraft của bạn vào file `ops.json` hoặc gõ `op TenNhanVat` trong console.
+- **Cấp quyền Admin (OP):** Vì GitHub Actions CI không có console tương tác, bạn không thể gõ lệnh `op` khi server đang chạy. Hãy thêm tên nhân vật và UUID của bạn trực tiếp vào file `ops.json` trong repo trước khi bật server.
 - **Tắt server an toàn:** Luôn tắt server đúng cách để bước `Final Force Push` trong CI kịp lưu lại world lên GitHub.
 - **Các cài đặt chính trong `server.properties`:**
   - `server-port=5610`
