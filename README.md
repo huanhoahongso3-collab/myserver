@@ -41,7 +41,7 @@ Everything runs through `.github/workflows/new.yaml` (`Minecraft Server with Loc
     }
   ]
   ```
-- **Safe Shutdown:** Always stop the server cleanly (`stop` in console or cancel/finish the workflow cleanly) so the `Final Force Push` step saves your world.
+- **Safe Shutdown:** Run `/stop` in-game (as OP) or cancel the workflow in GitHub Actions so the `Final Force Push` step saves your world.
 - **Key `server.properties` settings:**
   - `server-port=5610`
   - `max-players=10`
@@ -114,7 +114,7 @@ Mọi thứ chạy thông qua file `.github/workflows/new.yaml` (`Minecraft Serv
     }
   ]
   ```
-- **Tắt server an toàn:** Luôn tắt server đúng cách để bước `Final Force Push` trong CI kịp lưu lại world lên GitHub.
+- **Tắt server an toàn:** Gõ lệnh `/stop` trong game (bằng tài khoản OP) hoặc bấm Cancel workflow trên GitHub Actions để bước `Final Force Push` kịp lưu lại world lên GitHub.
 - **Các cài đặt chính trong `server.properties`:**
   - `server-port=5610`
   - `max-players=10`
