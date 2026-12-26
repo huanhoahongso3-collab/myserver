@@ -47,10 +47,6 @@ Everything runs through `.github/workflows/new.yaml` (`Minecraft Server with Loc
   - `max-players=10`
   - `difficulty=easy`
   - `online-mode=false` (allows both premium and offline/cracked clients)
-- **Included Plugins:**
-  - **Crossplay & Versions:** `Geyser-Spigot` (Bedrock + Java), `ViaVersion`, `ViaBackwards`, `ViaRewind`
-  - **Gameplay & QoL:** `AxGraves`, `DeathBack`, `SetHomePlugin`, `JustTPA`, `Veinminer`, `GSit`, `SleepVote`, `TradeCycle`, `SmartSpawner`, `Not-Too-Expensive`, `DirectionHUD`, `HoloMobHealth`, `ImageFrame`, `SkinsRestorer`
-  - **Performance & Admin:** `LagFixer`, `Clumps`, `FreezeHibernate`, `LuckPerms`, `OpenInv`, `ProtocolLib`, `spark`, `TabListPing`
 
 ### 3. Let Friends Start the Server via a Website (Safe Scoped PAT)
 
@@ -120,10 +116,6 @@ Mọi thứ chạy thông qua file `.github/workflows/new.yaml` (`Minecraft Serv
   - `max-players=10`
   - `difficulty=easy`
   - `online-mode=false` (cho phép cả tài khoản bản quyền lẫn tài khoản offline/cracked vào chơi)
-- **Plugin đã cài sẵn:**
-  - **Chơi chéo & Đa phiên bản:** `Geyser-Spigot` (Bedrock + Java), `ViaVersion`, `ViaBackwards`, `ViaRewind`
-  - **Gameplay & Tiện ích:** `AxGraves` (rương giữ đồ khi chết), `DeathBack`, `SetHomePlugin`, `JustTPA`, `Veinminer`, `GSit`, `SleepVote`, `TradeCycle`, `SmartSpawner`, `Not-Too-Expensive`, `DirectionHUD`, `HoloMobHealth`, `ImageFrame`, `SkinsRestorer`
-  - **Hiệu năng & Quản trị:** `LagFixer`, `Clumps`, `FreezeHibernate`, `LuckPerms`, `OpenInv`, `ProtocolLib`, `spark`, `TabListPing`
 
 ### 3. Tạo Website dùng PAT để bạn bè tự mở Server (An toàn)
 

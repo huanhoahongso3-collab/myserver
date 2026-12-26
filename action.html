@@ -1,128 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minecraft Server Launcher</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-    }
-    .card {
-      background: #1e293b;
-      padding: 24px;
-      border-radius: 12px;
-      max-width: 420px;
-      width: 100%;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-    h1 {
-      margin-top: 0;
-      font-size: 1.4rem;
-    }
-    label {
-      display: block;
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-    input {
-      width: 100%;
-      padding: 10px;
-      margin-top: 6px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #f8fafc;
-      box-sizing: border-box;
-    }
-    button {
-      width: 100%;
-      margin-top: 20px;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #16a34a;
-    }
-    #status {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: #94a3b8;
-      word-break: break-word;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>dhpOS Server Hub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23386a20%22><path d=%22M20,13H4c-0.55,0-1,0.45-1,1v4c0,0.55,0.45,1,1,1h16c0.55,0,1-0.45,1-1v-4C21,13.45,20.55,13,20,13z M7,17H5v-2h2V17z M10,17H8v-2h2V17z M20,4H4C3.45,4,3,4.45,3,5v4c0,0.55,0.45,1,1,1h16c0.55,0,1-0.45,1-1V5C21,4.45,20.55,4,20,4z M7,8H5V6h2V8z M10,8H8V6h2V8z%22/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7fbf1; --container: #d9e7cb; --primary: #386a20; --on-primary: #ffffff;
+            --text: #191d17; --pill-online: #b7f397; --pill-offline: #ffdad6;
+            --secondary-container: #dfe4d7;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #11140e; --container: #232a1f; --primary: #9cd67d; --on-primary: #0c3900;
+                --text: #e3e3dc; --pill-online: #205107; --pill-offline: #93000a;
+                --secondary-container: #3f4a36;
+            }
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body, html { 
+            margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'Google Sans', sans-serif; background-color: var(--bg); color: var(--text);
+            transition: background-color 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .viewport { 
+            width: 100%; display: flex; justify-content: center; padding: 24px; 
+        }
+        
+        .m3-card {
+            width: 100%;
+            max-width: 500px; /* Wider for PC */
+            min-width: 280px;
+            background-color: var(--container);
+            padding: clamp(24px, 6vw, 48px);
+            border-radius: 40px; 
+            text-align: center; 
+            display: flex; flex-direction: column; gap: 12px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .server-icon {
+            width: clamp(56px, 12vw, 80px);
+            height: auto; margin: 0 auto 8px;
+            fill: var(--primary);
+            transition: all 0.5s ease;
+        }
+
+        .glow {
+            filter: drop-shadow(0 0 12px var(--primary));
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { filter: drop-shadow(0 0 4px var(--primary)); }
+            to { filter: drop-shadow(0 0 16px var(--primary)); }
+        }
+
+        .status-pill {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 24px; border-radius: 100px; font-weight: 500; 
+            font-size: clamp(0.85rem, 2vw, 1rem); margin: 8px auto;
+        }
+
+        .online { background: var(--pill-online); color: var(--text); }
+        .offline { background: var(--pill-offline); color: var(--text); }
+
+        .timer {
+            font-size: clamp(3rem, 10vw, 4.5rem); 
+            font-weight: 500; margin: 12px 0;
+            color: var(--primary); font-variant-numeric: tabular-nums; letter-spacing: -2px;
+        }
+
+        h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0; font-weight: 500; }
+        
+        .link-box {
+            background: var(--secondary-container);
+            padding: 12px; border-radius: 16px;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            cursor: pointer; transition: opacity 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-bottom: 8px; border: 1px solid rgba(0,0,0,0.05);
+        }
+        .link-box:hover { opacity: 0.8; }
+
+        .m3-btn {
+            background-color: var(--primary); color: var(--on-primary);
+            border: none; width: 100%; padding: clamp(16px, 4vw, 24px); 
+            border-radius: 100px; font-size: clamp(1rem, 2.5vw, 1.2rem);
+            font-weight: 500; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        @media (hover: hover) {
+            .m3-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        }
+        .m3-btn:active { transform: scale(0.97); }
+        .m3-btn:disabled { background-color: #74796d; opacity: 0.5; cursor: default; transform: none; }
+
+        .refresh-info { 
+            font-size: 0.7rem; opacity: 0.5; margin-top: 12px; 
+            font-weight: 500; text-transform: uppercase; letter-spacing: 1px; 
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Start Minecraft Server</h1>
-    <label>GitHub Owner / Username
-      <input id="owner" type="text" value="huanhoahongso3-collab" />
-    </label>
-    <label>Repository Name
-      <input id="repo" type="text" value="myserver" />
-    </label>
-    <label>Branch
-      <input id="branch" type="text" value="noworld" />
-    </label>
-    <label>Scoped GitHub PAT (Actions: Read &amp; Write)
-      <input id="pat" type="password" placeholder="github_pat_..." />
-    </label>
-    <button onclick="startServer()">Start Server</button>
-    <div id="status"></div>
-  </div>
 
-  <script>
-    async function startServer() {
-      const owner = document.getElementById("owner").value.trim();
-      const repo = document.getElementById("repo").value.trim();
-      const branch = document.getElementById("branch").value.trim();
-      const pat = document.getElementById("pat").value.trim();
-      const status = document.getElementById("status");
+<div class="viewport">
+    <div class="m3-card">
+        <svg id="icon" class="server-icon" viewBox="0 0 24 24">
+            <path d="M20,13H4c-0.55,0-1,0.45-1,1v4c0,0.55,0.45,1,1,1h16c0.55,0,1-0.45,1-1v-4C21,13.45,20.55,13,20,13z M7,17H5v-2h2V17z M10,17H8v-2h2V17z M20,4H4C3.45,4,3,4.45,3,5v4c0,0.55,0.45,1,1,1h16c0.55,0,1-0.45,1-1V5C21,4.45,20.55,4,20,4z M7,8H5V6h2V8z M10,8H8V6h2V8z"/>
+        </svg>
 
-      if (!owner || !repo || !branch || !pat) {
-        status.textContent = "Please fill in all fields.";
-        return;
-      }
+        <h1>dhpOS Server Hub</h1>
+        
+        <div class="link-box" onclick="copyIP()">
+            <span id="ip-text">picture-pepper.gl.joinmc.link</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16,1H4C2.9,1,2,1.9,2,3v14h2V3h12V1z M19,5H8C6.9,5,6,5.9,6,7v14c0,1.1,0.9,2,2,2h11c1.1,0,2-0.9,2-2V7C21,5.9,20.1,5,19,5z M19,21H8V7h11V21z"/></svg>
+        </div>
+        
+        <div id="pill" class="status-pill offline">Connecting...</div>
+        <div id="timer" class="timer">00:00:00</div>
 
-      status.textContent = "Triggering GitHub Actions workflow...";
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${owner}/${repo}/actions/workflows/new.yaml/dispatches`,
-          {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${pat}`,
-              "Accept": "application/vnd.github+json"
-            },
-            body: JSON.stringify({ ref: branch })
-          }
-        );
+        <button id="btn" class="m3-btn" onclick="startServer()">Launch Server</button>
+    </div>
+</div>
 
-        if (res.status === 204) {
-          status.textContent = "✅ Server start triggered! Check GitHub Actions or wait 1-2 minutes to join.";
-        } else {
-          const err = await res.text();
-          status.textContent = `❌ Error (${res.status}): ${err}`;
-        }
-      } catch (e) {
-        status.textContent = `❌ Request failed: ${e.message}`;
-      }
+<script>
+    const GITHUB = {
+        pat: 'YOUR_SCOPED_PAT',
+        owner: 'huanhoahongso3-collab',
+        repo: 'myserver',
+        workflow: 'new.yaml',
+        branch: 'playit-only'
+    };
+
+    let startTime = null;
+    let timerInt = null;
+    let secondsToRefresh = 10;
+
+    function copyIP() {
+        const text = document.getElementById('ip-text').innerText;
+        navigator.clipboard.writeText(text);
+        alert("IP Copied to clipboard!");
     }
-  </script>
+
+    async function checkStatus() {
+        try {
+            const res = await fetch(`https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/actions/runs?per_page=1`, {
+                headers: { 'Authorization': `token ${GITHUB.pat}` }
+            });
+            const data = await res.json();
+            const run = data.workflow_runs.find(r => ['in_progress', 'queued', 'requested', 'waiting'].includes(r.status));
+
+            const pill = document.getElementById('pill');
+            const btn = document.getElementById('btn');
+            const icon = document.getElementById('icon');
+
+            if (run) {
+                pill.className = "status-pill online";
+                pill.innerText = "● Server Online";
+                icon.classList.add('glow');
+                btn.innerText = "System Active";
+                btn.disabled = true;
+                startTime = new Date(run.run_started_at || run.created_at);
+                if (!timerInt) timerInt = setInterval(updateRunTimer, 1000);
+            } else {
+                pill.className = "status-pill offline";
+                pill.innerText = "○ Server Offline";
+                icon.classList.remove('glow');
+                btn.innerText = "Launch Server";
+                btn.disabled = false;
+                clearInterval(timerInt);
+                timerInt = null;
+                document.getElementById('timer').innerText = "00:00:00";
+            }
+        } catch (e) { console.error("Sync error"); }
+    }
+
+    function startAutoRefreshLoop() {
+        setInterval(() => {
+            secondsToRefresh--;
+            if (secondsToRefresh <= 0) {
+                checkStatus();
+                secondsToRefresh = 10;
+            }
+            document.getElementById('refresh-timer').innerText = `Checking in ${secondsToRefresh}s`;
+        }, 1000);
+    }
+
+    function updateRunTimer() {
+        if (!startTime) return;
+        const diff = Math.floor((new Date() - startTime) / 1000);
+        const h = Math.floor(diff / 3600).toString().padStart(2, '0');
+        const m = Math.floor((diff % 3600) / 60).toString().padStart(2, '0');
+        const s = (diff % 60).toString().padStart(2, '0');
+        document.getElementById('timer').innerText = `${h}:${m}:${s}`;
+    }
+
+    async function startServer() {
+        const btn = document.getElementById('btn');
+        btn.disabled = true;
+        btn.innerText = "Sending...";
+        try {
+            await fetch(`https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/actions/workflows/${GITHUB.workflow}/dispatches`, {
+                method: 'POST',
+                headers: { 'Authorization': `token ${GITHUB.pat}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ref: GITHUB.branch }) 
+            });
+            secondsToRefresh = 3; 
+        } catch (e) {
+            btn.disabled = false;
+        }
+    }
+
+    checkStatus();
+    startAutoRefreshLoop();
+</script>
 </body>
 </html>
