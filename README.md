@@ -56,7 +56,7 @@ Everything runs through `.github/workflows/new.yaml` (`Minecraft Server with Loc
 
 You can build a simple static webpage (e.g., on GitHub Pages) so friends can click a button to trigger the `workflow_dispatch` event without giving them access to your GitHub account.
 
-> **Live Example to Adapt:** You can inspect and adapt from **[https://dhp2010.is-a.dev/action](https://dhp2010.is-a.dev/action)**.
+> **Sample Webpage Included:** See [`action.html`](./action.html) in this repository for a ready-to-use launcher page you can host on GitHub Pages or open locally.
 
 1. **Create a Safe Fine-Grained PAT:**
    - Go to GitHub **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
@@ -129,7 +129,7 @@ Mọi thứ chạy thông qua file `.github/workflows/new.yaml` (`Minecraft Serv
 
 Bạn có thể tạo một trang web tĩnh đơn giản (ví dụ trên GitHub Pages) để bạn bè bấm nút kích hoạt `workflow_dispatch` mà không cần đưa tài khoản GitHub của bạn cho họ.
 
-> **Trang mẫu để tham khảo / adapt:** Bạn có thể xem và chỉnh sửa lại từ **[https://dhp2010.is-a.dev/action](https://dhp2010.is-a.dev/action)**.
+> **File mẫu có sẵn:** Xem [`action.html`](./action.html) ngay trong repo này để dùng luôn hoặc đưa lên GitHub Pages.
 
 1. **Tạo Fine-Grained PAT an toàn:**
    - Vào GitHub **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
