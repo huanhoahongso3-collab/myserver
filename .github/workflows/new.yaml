@@ -8,6 +8,7 @@ concurrency:
 jobs:
   run-server:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -39,7 +40,20 @@ jobs:
             -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 \
             -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem \
             -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs \
-            -Daikars.new.flags=true -jar spigot.jar nogui
+            -Daikars.new.flags=true -jar spigot.jar nogui &
+          SERVER_PID=$!
+
+          # Gracefully stop and save world at 5h45m before GitHub's 6h timeout
+          (sleep $((345 * 60)) && kill -TERM $SERVER_PID 2>/dev/null || true) &
+          TIMER_PID=$!
+
+          # Forward SIGINT/SIGTERM (e.g., when user cancels CI) to gracefully stop & save
+          trap 'kill -TERM $SERVER_PID 2>/dev/null; wait $SERVER_PID' INT TERM
+
+          wait $SERVER_PID
+          EXIT_CODE=$?
+          kill $TIMER_PID 2>/dev/null || true
+          exit $EXIT_CODE
 
       - name: Stop Playit Docker
         if: always()
