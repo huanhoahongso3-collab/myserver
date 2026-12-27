@@ -1,4 +1,4 @@
-name: Minecraft Server with Local Playit
+name: Minecraft Server with Playit Docker
 on:
   workflow_dispatch:
 concurrency:
@@ -21,16 +21,29 @@ jobs:
           java-version: '26'
           distribution: 'temurin'
 
-      - name: Prepare Playit Binary
-        run: chmod +x ./playit-linux-amd64
+      - name: Start Playit Docker
+        run: |
+          docker run -d --name playit-agent --network host \
+            -e SECRET_KEY="${{ secrets.PLAYIT_SECRET }}" \
+            ghcr.io/playit-cloud/playit-agent:latest
 
-      - name: Run Server and Frequent Sync
+      - name: Run Server
         env:
-          PLAYIT_SECRET: ${{ secrets.PLAYIT_SECRET }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Start Minecraft
-          java -jar server.jar nogui
+          java -Xms4G -Xmx7G \
+            -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 \
+            -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch \
+            -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M \
+            -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 \
+            -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 \
+            -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem \
+            -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs \
+            -Daikars.new.flags=true -jar spigot.jar nogui
+
+      - name: Stop Playit Docker
+        if: always()
+        run: docker stop playit-agent || true
 
       - name: Final Force Push
         if: always()
@@ -40,6 +53,3 @@ jobs:
           git add .
           git commit -m "Final force sync before shutdown" || echo "Nothing to commit"
           git push origin HEAD:${{ github.ref_name }} --force
-          
-
-          
