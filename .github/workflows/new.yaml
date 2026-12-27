@@ -9,11 +9,12 @@ jobs:
   run-server:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    permissions:
+      contents: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.FINE_GRAINED_PAT }}
           # fetch-depth: 0 # Essential for force pushing history
 
       - name: Set up Java
@@ -66,4 +67,4 @@ jobs:
           git config --local user.email "github-actions@github.com"
           git add .
           git commit -m "Final force sync before shutdown" || echo "Nothing to commit"
-          git push origin HEAD:${{ github.ref_name }} --force
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref_name }} --force
